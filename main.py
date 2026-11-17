@@ -28,8 +28,15 @@ def main():
 
 # prompt the user for a new status and update the csv file
 # add date validation (Backlog, Playing, Completed, Dropped)
-    new_status = input("Enter a new status (Backlog, Playing, Completed, or Dropped): ")
-    df.at[row_num, "Status"] = new_status
+    while True:
+        new_status = input("Enter a new status (Backlog, Playing, Completed, or Dropped): ")
+
+        if new_status == "Backlog"or new_status =="Playing" or new_status =="Completed"or new_status =="Dropped":
+            df.at[row_num, "Status"] = new_status
+            break
+        else:
+            print("Please enter a valid status\n")
+
 
 # add a new recommended column if the game meets 2 critera
 # Price <= 40 and rating >= 8
