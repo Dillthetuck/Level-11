@@ -17,7 +17,28 @@ def main():
     print(f'Platform: {df.iloc[row_num,1]}')
     print(f'Genre: {df.iloc[row_num,2]}')
     print(f'Rating: {df.iloc[row_num,5]}')
-    print(f'Current Status: {df.iloc[row_num,8]}')
+    print(f'Current Status: {df.iloc[row_num,8]}\n')
+
+# prompt the user for a new status and update the csv file
+# add date validation (Backlog, Playing, Completed, Dropped)
+    # new_status = input("Enter a new status (Backlog, Playing, Completed, or Dropped): ")
+    # df.at[row_num, "Status"] = new_status
+    # print(df.at[row_num, "Status"])
+
+# add a new recommended column if the game meets 2 critera
+# Price <= 40 and rating >= 8
+    df["Recommended"] = (
+    ((df["Rating"] >= 8) & 
+     (df["Price"] <= 40))
+    .map({True: "Yes", False: "No"})
+)
+
+    print(
+        df.query("Recommended == 'Yes'")[
+            ['Title','Price','Rating','Recommended']
+    ].to_string(index=False)
+    )
+
 
 
 
