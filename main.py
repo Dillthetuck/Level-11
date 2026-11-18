@@ -40,15 +40,16 @@ def main():
 
 # add a new recommended column if the game meets 2 critera
 # Price <= 40 and rating >= 8
-    df["Recommended"] = (
-    ((df["Rating"] >= 8) & 
-     (df["Price"] <= 40))
-    .map({True: "Yes", False: "No"})
-)
+    df["Recommended"] = "No"
+    
+    df.loc[(df["Rating"] >= 8) & (df["Price"] <= 40), "Recommended"] = "Yes"
 
+
+#print reccomended games list
+    print("\nRecommended Games:")
     print(
         df.query("Recommended == 'Yes'")[
-            ['Title','Price','Rating','Recommended']
+            ['Title','Platform', 'Price','Rating']
     ].to_string(index=False)
     )
 
